@@ -6,9 +6,13 @@ import { join } from "node:path";
 const text =
   "HI THIS IS MOM WHY AM I SHOUTING I DID NOT PRESS CAPS CALL THE HOUSE PHONE";
 
+const CAP = 120;
 const length = [...text].length;
-if (length < 1 || length > 120) {
-  throw new Error(`text runs ${length} chars, past the 120 cap`);
+if (length < 1 || length > CAP) {
+  throw new Error(`text runs ${length} chars, past the ${CAP} cap`);
+}
+if (text.includes("\n")) {
+  throw new Error("text must stay on one line");
 }
 
 const target = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
